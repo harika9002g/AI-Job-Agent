@@ -1,15 +1,16 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
-# --- Experience & Education sub-schemas ---
+# --- Sub-schemas: Experience & Education ---
 
 class ExperienceEntry(BaseModel):
     company: str
     title: str
     start_date: str
     end_date: str | None = None
+    location: str | None = None
     bullets: list[str] = []
 
 
@@ -18,6 +19,43 @@ class EducationEntry(BaseModel):
     degree: str
     field: str | None = None
     graduation_year: str | None = None
+
+
+# --- Sub-schemas: Projects, Certifications, Languages ---
+
+class ProjectEntry(BaseModel):
+    name: str
+    description: str | None = None
+    technologies: list[str] = []
+    url: str | None = None
+    start_date: str | None = None
+    end_date: str | None = None
+    bullets: list[str] = []
+
+
+class CertificationEntry(BaseModel):
+    name: str
+    issuer: str
+    date: str | None = None
+    credential_id: str | None = None
+
+
+class LanguageEntry(BaseModel):
+    name: str
+    proficiency: str  # e.g. Native | Fluent | Intermediate | Basic
+
+
+# --- Sub-schema: Job Preferences (user-declared, not parsed from resume) ---
+
+class JobPreferences(BaseModel):
+    desired_titles: list[str] = []
+    desired_locations: list[str] = []
+    work_type: str | None = None        # remote | hybrid | onsite
+    employment_type: str | None = None  # full-time | part-time | contract
+    salary_min: int | None = None
+    salary_currency: str | None = None  # e.g. USD, INR
+    open_to_relocation: bool = False
+    industries: list[str] = []
 
 
 # --- ApplicantProfile ---
@@ -31,6 +69,10 @@ class ProfileCreate(BaseModel):
     skills: list[str] = []
     experience: list[ExperienceEntry] = []
     education: list[EducationEntry] = []
+    projects: list[ProjectEntry] = []
+    certifications: list[CertificationEntry] = []
+    languages: list[LanguageEntry] = []
+    preferences: JobPreferences = Field(default_factory=JobPreferences)
 
 
 class ProfileUpdate(ProfileCreate):

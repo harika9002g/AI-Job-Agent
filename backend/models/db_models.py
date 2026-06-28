@@ -21,6 +21,10 @@ class ApplicantProfile(Base):
     skills_json: Mapped[str] = mapped_column(Text, default="[]")
     experience_json: Mapped[str] = mapped_column(Text, default="[]")
     education_json: Mapped[str] = mapped_column(Text, default="[]")
+    projects_json: Mapped[str] = mapped_column(Text, default="[]")
+    certifications_json: Mapped[str] = mapped_column(Text, default="[]")
+    languages_json: Mapped[str] = mapped_column(Text, default="[]")
+    preferences_json: Mapped[str] = mapped_column(Text, default="{}")
 
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(
@@ -42,6 +46,22 @@ class ApplicantProfile(Base):
     @property
     def education(self) -> list[dict]:
         return json.loads(self.education_json)
+
+    @property
+    def projects(self) -> list[dict]:
+        return json.loads(self.projects_json)
+
+    @property
+    def certifications(self) -> list[dict]:
+        return json.loads(self.certifications_json)
+
+    @property
+    def languages(self) -> list[dict]:
+        return json.loads(self.languages_json)
+
+    @property
+    def preferences(self) -> dict:
+        return json.loads(self.preferences_json)
 
 
 class Job(Base):

@@ -47,6 +47,7 @@ Return a JSON object with this exact schema:
       "title": "<job title>",
       "start_date": "<e.g. Jan 2020>",
       "end_date": "<e.g. Mar 2023 or null if current>",
+      "location": "<city, state/country or null>",
       "bullets": ["<bullet 1>", "<bullet 2>", ...]
     }}
   ],
@@ -57,12 +58,38 @@ Return a JSON object with this exact schema:
       "field": "<e.g. Computer Science or null>",
       "graduation_year": "<e.g. 2019 or null>"
     }}
+  ],
+  "projects": [
+    {{
+      "name": "<project name>",
+      "description": "<short description or null>",
+      "technologies": ["<tech1>", "<tech2>", ...],
+      "url": "<link or null>",
+      "start_date": "<e.g. Jan 2023 or null>",
+      "end_date": "<e.g. Mar 2023 or null if ongoing>",
+      "bullets": ["<bullet 1>", ...]
+    }}
+  ],
+  "certifications": [
+    {{
+      "name": "<certification name>",
+      "issuer": "<issuing organization>",
+      "date": "<e.g. Jun 2022 or null>",
+      "credential_id": "<id or null>"
+    }}
+  ],
+  "languages": [
+    {{
+      "name": "<language name>",
+      "proficiency": "<Native | Fluent | Intermediate | Basic>"
+    }}
   ]
 }}
 
+If a section is not present in the resume, return an empty array [] for that field.
 Return only valid JSON. No explanation."""
 
-    raw = provider.generate(prompt, max_tokens=2048)
+    raw = provider.generate(prompt, max_tokens=4096)
     try:
         data = json.loads(raw)
     except json.JSONDecodeError as exc:
